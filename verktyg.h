@@ -19,7 +19,7 @@ void storst_rektangel(double bredder[], double hojder[], int antal,
                       double &storsta_area_ut, int &index_ut);
 
 void skriv_flera_tabeller(int tal[], int antal);
-void swap(double *a, double *b);
+void swap(double &a, double &b);
 void fizzbuzz_sammanfattning(int fran, int till, char sammanfattning[]);
 
 

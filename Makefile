@@ -1,7 +1,7 @@
- CXX = g++
- CXXFLAGS = -Wall -Wextra -Wpedantic -std=c++20
+CXX = g++
+CXXFLAGS = -Wall -Wextra -Wpedantic -std=c++20
 
- KALLOR = main.cpp temperatur.cpp geometri.cpp multiplikation.cpp \
+KALLOR = main.cpp temperatur.cpp geometri.cpp multiplikation.cpp \
 			primtal.cpp fizzbuzz.cpp kalkylator.cpp \
 			matlogg_lagg_till.cpp matlogg_ta_bort.cpp matlogg_skriv.cpp \
 			matlogg_statistik.cpp matlogg_kopiera.cpp matlogg_frigor.cpp \
@@ -10,12 +10,12 @@
 
  OBJEKT = $(KALLOR:.cpp=.o)
 
- verktygslada: $(OBJEKT)
- 	$(CXX) $(CXXFLAGS) $(OBJEKT) -o verktygslada
+verktygslada: $(OBJEKT)
+	$(CXX) $(CXXFLAGS) $(OBJEKT) -o verktygslada
 
- %.o: %.cpp verktyg.h
- 	$(CXX) $(CXXFLAGS) -c $< -o $@
+%.o: %.cpp verktyg.h
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
- .PHONY: clean
+.PHONY: clean
 	clean:
 		rm -f $(OBJEKT) verktygslada verktygslada.exe

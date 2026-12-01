@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cstdlib> 
+#include <cstdio>
 
 static void skriv_meny(void)
 {
@@ -51,11 +52,11 @@ int main(void) {
  std::cout << std::fixed << std::setprecision(2);
  setvbuf(stdout, NULL, _IONBF, 0);
 
-  do 
+  do {
     skriv_meny();
     std::cin >> val;
 
-    switch (val) 
+    switch (val) {
     case 1: {
      double celsius;
        std::cout << "Ange temperatur i Celsius: ";
@@ -197,14 +198,15 @@ int main(void) {
       std::cout << sammanfattning << "\n";
       break;
     }
-    case 12: 
-    double a, b;
+    case 12: {
+      double a, b;
       std::cout << "Ange tva tal, t.ex. \"3 7\": ";
       std::cin >> a >> b;
       std::cout << "Fore: a = " << a << ", b = " << b << "\n";
-      byt_plats(a, b);
+      swap(a, b);
       std::cout << "Efter: a = "  << a << ", b = " << b << "\n";
       break;
+    }
     
      case 14: {
         matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
@@ -334,7 +336,7 @@ int main(void) {
     default:{
       std::cout << "Ogiltigt val, forsok igen.\n";
     }
-  
- while (val != 0);
+    }
+  } while (val != 0);
   return 0;
 }
