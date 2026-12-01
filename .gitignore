@@ -3,6 +3,7 @@
 sensor_app
 build/
 verktygslada
+verktygslada.exe
 
 .cache/
 .vscode
