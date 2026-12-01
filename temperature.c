@@ -3,11 +3,15 @@
 
 double celsius_till_fahrenheit(double celsius)
 {
-    double fahrenheit = 0.0;
+    // double fahrenheit = 0.0;
 
-    fahrenheit = celsius * 9.0 / 5.0 + 32.0;
+    // fahrenheit = celsius * 9.0 / 5.0 + 32.0;
 
+    // return fahrenheit;
+    
+    double fahrenheit = celsius * 9.0 / 5.0 + 32.0;
     return fahrenheit;
+
 }
 void konvertera_serie(double *matningar, int antal) {
 
