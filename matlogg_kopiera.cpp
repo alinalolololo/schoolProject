@@ -15,7 +15,7 @@ double *kopiera_matlogg(double *logg, int antal)
         return NULL;
     }
 
-    double *kopia = malloc(antal * sizeof(*kopia));
+    double *kopia = (double *)malloc(antal * sizeof(*kopia));
 
     if (kopia == NULL)
     {
