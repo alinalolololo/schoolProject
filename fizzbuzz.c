@@ -42,6 +42,9 @@ void fizzbuzz_sammanfattning(int fran, int till, char sammanfattning[])
         }
     }
 
+    //Hey there. Nafisa here.
+    printf("Yepp");
+
     sprintf(sammanfattning, "Fizz: %d, Buzz: %d, FizzBuzz: %d",
             antal_fizz, antal_buzz, antal_fizzbuzz);
 }
