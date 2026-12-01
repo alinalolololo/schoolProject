@@ -21,7 +21,7 @@ Alina: sensorobjekt_grans.cpp
 Nafisa: sensorobjekt_bytnamn.cpp
 Kazem: sensorobjekt_skriv.cpp
 
-Ett kvar (vem vill göra): sensorobjekt_jamfor.cpp
+Oskar: sensorobjekt_jamfor.cpp
 
 ## Uppdrag
 
@@ -29,12 +29,14 @@ Ett kvar (vem vill göra): sensorobjekt_jamfor.cpp
 - [x] 2
 - [x] 3
 - [x] 4
-- [x] 5 (01/12/2026)
-- [x] 6 (01/12/2026)
-- [ ] 7
-- [ ] 8
-- [ ] 9
+- [x] 5 
+- [x] 6 
+- [ ] 7 until 04/12
+- [ ] 8 maybe 04/12
+- [ ] 9 maybe 04/12
 - [ ] 10
+- [ ] 11
+- [ ] 12
 
 ## Bygga och kör
 
