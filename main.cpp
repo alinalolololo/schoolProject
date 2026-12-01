@@ -51,27 +51,25 @@ int main(void) {
  std::cout << std::fixed << std::setprecision(2);
  setvbuf(stdout, NULL, _IONBF, 0);
 
-  do {
+  do 
     skriv_meny();
     std::cin >> val;
 
-    switch (val) {
+    switch (val) 
     case 1: {
-      double celsius;
-      std::cout << "Ange temperatur i Celsius: ";
-      std::cin >> celsius;
-      std::cout << std::fixed << std::setprecision(2)
-                << celsius << " C = " << celsius_till_fahrenheit(celsius)
-                << " F\n";
-      break;
+     double celsius;
+       std::cout << "Ange temperatur i Celsius: ";
+       std::cin >> celsius;
+       std::cout << celsius << " C = "
+       << celsius_till_fahrenheit(celsius) << " F\n";
+       break;
     }
 
     case 2: {
-      double bredd, hojd;
+     double bredd, hojd;
       std::cout << "Ange bredd och hojd: ";
       std::cin >> bredd >> hojd;
-      std::cout << "Arean ar " << std::fixed << std::setprecision(2)
-                << rektangelarea(bredd, hojd) << "\n";
+      std::cout << "Arean ar " << rektangelarea(bredd, hojd) << "\n";
       break;
     }
 
@@ -105,56 +103,52 @@ int main(void) {
     }
 
     case 6: {
-      double a, b;
-      char operatortecken;
-      std::cout << "Ange uttryck, t.ex. \"4 + 2\": ";
-      std::cin >> a >> operatortecken >> b;
-      std::cout << "Resultat: " << std::fixed << std::setprecision(2)
-                << berakna(a, b, operatortecken) << "\n";
-      break;
-
-      // swap(&a, &b);
+     double a, b;
+    char operatortecken;
+    std::cout << "Ange uttryck, t.ex. \"4 + 2\": ";
+    std::cin >> a >> operatortecken >> b;
+    std::cout << "Resultat: " << berakna(a, b, operatortecken) << "\n";
+    break;
+    
     }
       case 7: {
       double matningar[20];
       int antal;
-      std::cout << "Hur manga matningar vill du mata in (max 20)? ";
-      std::cin >> antal;
-        for (int i = 0; i < antal; i++) {
-          std::cout << "Matning " << i + 1 << " (Celsius): ";
-          std::cin >> matningar[i];
-        }
-
+     std::cout << "Hur manga matningar vill du mata in (max 20)? ";
+     std::cin >> antal;
+     for (int i = 0; i < antal; i++) {
+     std::cout << "Matning " << (i + 1) << " (Celsius): ";
+     std::cin >> matningar[i];
+     }
+     
       konvertera_serie(matningar, antal);
-
-
+     
       std::cout << "I Fahrenheit: ";
-        for (int i = 0; i < antal; i++) {
-            std::cout << std::fixed << std::setprecision(2)
-                      << matningar[i] << " ";
-          }
+      for (int i = 0; i < antal; i++) {
+      std::cout << matningar[i] << " ";
+      }
       std::cout << "\n";
       break;
       }
       
     case 8: {
-      double bredder[20], hojder[20];
-      int antal;
-      double storsta_area;
-      int index;
-      std::cout << "Hur manga rektanglar vill du jamfora (max 20)? ";
-      std::cin >> antal;
-      for (int i = 0; i < antal; i++) {
-       std::cout << "Rektangel " << i + 1 << ", bredd och hojd: ";
-       std::cin >> bredder[i] >> hojder[i];
-       }
+        double bredder[20], hojder[20];
+        int antal;
+        double storsta_area;
+        int index;
+
+        std::cout << "Hur manga rektanglar vill du jamfora (max 20)? ";
+        std::cin >> antal;
+        for (int i = 0; i < antal; i++) {
+        std::cout << "Rektangel " << (i + 1) << ", bredd och hojd: ";
+        std::cin >> bredder[i] >> hojder[i];
+        }
       
-       storst_rektangel(bredder, hojder, antal, &storsta_area, &index);
+        storst_rektangel(bredder, hojder, antal, storsta_area, index);
       
-       std::cout << "Storst area ar " << std::fixed << std::setprecision(2)
-                 << storsta_area << ", rektangel nummer " << index + 1
-                 << "\n";
-       break;
+        std::cout << "Storst area ar " << storsta_area
+        << ", rektangel nummer " << (index + 1) << "\n";
+        break;
        }
 
     case 9: {
@@ -203,19 +197,15 @@ int main(void) {
       std::cout << sammanfattning << "\n";
       break;
     }
-    case 12: {
-      double a, b;
-
+    case 12: 
+    double a, b;
       std::cout << "Ange tva tal, t.ex. \"3 7\": ";
       std::cin >> a >> b;
-
-      std::cout << "Fore : a = " << std::fixed << std::setprecision(2)
-                << a << ", b = " << b << "\n";
-      swap(&a, &b);
-      std::cout << "Efter : a = " << std::fixed << std::setprecision(2)
-                << a << ", b = " << b << "\n";
+      std::cout << "Fore: a = " << a << ", b = " << b << "\n";
+      byt_plats(a, b);
+      std::cout << "Efter: a = "  << a << ", b = " << b << "\n";
       break;
-    }
+    
      case 14: {
         matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
           std::cout << "Matloggen innehaller nu " << matlogg_antal
@@ -344,7 +334,7 @@ int main(void) {
     default:{
       std::cout << "Ogiltigt val, forsok igen.\n";
     }
-  }
-} while (val != 0);
+  
+ while (val != 0);
   return 0;
 }
