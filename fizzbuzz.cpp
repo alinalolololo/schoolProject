@@ -2,23 +2,18 @@
 #include <cstdio>
 #include "verktyg.h"
 
-void skriv_fizzbuzz(int fran, int till)
-{
+void skriv_fizzbuzz(int fran, int till) {
     for (int i = fran; i <= till; i++) {
-        if (i % 3 == 0 && i % 5 == 0) {
+        if (i % 15 == 0) {
             std::cout << "FizzBuzz\n";
-        }
-        else if (i % 3 == 0) {
+        } else if (i % 3 == 0) {
             std::cout << "Fizz\n";
-        }
-        else if (i % 5 == 0) {
+        } else if (i % 5 == 0) {
             std::cout << "Buzz\n";
-        }
-        else {
+        } else {
             std::cout << i << "\n";
         }
-    } //hello, Alina here
-    printf("Heeello Im an conflict!Gonna ruin everything");
+    }
 }
 
 void fizzbuzz_sammanfattning(int fran, int till, char sammanfattning[])
