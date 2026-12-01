@@ -35,8 +35,9 @@ double berakna(double a, double b, char operatortecken) {
   return result;
 }
 
-void swap(double *a, double *b) {
-  double temp = *b;
-  *b = *a;
-  *a = temp;
+void swap(double &a, double &b) {
+  double temp = b;
+  b = a;
+  a = temp;
 }
+
