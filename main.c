@@ -18,7 +18,7 @@ static void skriv_meny(void)
     printf("8. Storst rektangel i en lista\n");
     printf("9. Flera multiplikationstabeller\n");
     printf("10. Rakna primtal i en lista\n");
-    printf("11. FizzBuzz sammanfattning");
+    printf("11. FizzBuzz sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
 
     //Uppdrag 3
