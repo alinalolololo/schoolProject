@@ -15,6 +15,14 @@
 | Oskar    |                           | ⬜    |
 | Alina    |         | ⬜    |
 
+Uppgift 7:
+Anton: sensorobjekt_uppdatera.cpp, sensorobjekt_nollstall.cpp;
+Alina: sensorobjekt_grans.cpp
+Nafisa: sensorobjekt_bytnamn.cpp
+Kazem: sensorobjekt_skriv.cpp
+
+Ett kvar (vem vill göra): sensorobjekt_jamfor.cpp
+
 ## Uppdrag
 
 - [x] 1
@@ -22,7 +30,7 @@
 - [x] 3
 - [x] 4
 - [x] 5 (01/12/2026)
-- [ ] 6 (01/12/2026)
+- [x] 6 (01/12/2026)
 - [ ] 7
 - [ ] 8
 - [ ] 9
