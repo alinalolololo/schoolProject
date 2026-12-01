@@ -1,12 +1,12 @@
 #include "verktyg.h"
-#include <stdio.h>
-#include <stdlib.h>
-
 #include <iostream>
+#include <iomanip>
+#include <cstdlib> 
+#include <stdio.h>
 
 static void skriv_meny(void)
 {
-    std::cout << "\n=== Gruppens verktygslada ===\n");
+    std::cout << "\n=== Gruppens verktygslada ===\n";
     //Uppdrag 1
     std::cout << "1. Temperaturkonvertering (Celsius -> Fahrenheit)\n";
     std::cout << "2. Rektangelns area\n";
@@ -45,20 +45,22 @@ static void skriv_meny(void)
 
 int main(void) {
   int val;
-  double *matlogg = NULL;
-  int matlogg_antal = 0;
-  Sensormatning *sensorregister = NULL;
-  int sensorregister_antal = 0;
+ double *matlogg = NULL;
+ int matlogg_antal = 0;
+ Sensormatning *sensorregister = NULL;
+ int sensorregister_antal = 0;
+ std::cout << std::fixed << std::setprecision(2);
+ setvbuf(stdout, NULL, _IONBF, 0);
 
   do {
     skriv_meny();
-    scanf("%d", &val);
+    std::cin >> val;
 
     switch (val) {
     case 1: {
       double celsius;
       std::cout << "Ange temperatur i Celsius: ";
-      scanf("%lf", &celsius);
+      std::cin >> celsius;
       std::cout << "%.2f C = %.2f F\n", celsius, celsius_till_fahrenheit(celsius);
       break;
     }
@@ -66,7 +68,7 @@ int main(void) {
     case 2: {
       double bredd, hojd;
       std::cout << "Ange bredd och hojd: ";
-      scanf("%lf %lf", &bredd, &hojd);
+      std::cin >> bredd >> hojd;
       std::cout << "Arean ar %.2f\n", rektangelarea(bredd, hojd);
       break;
     }
@@ -74,7 +76,7 @@ int main(void) {
     case 3: {
       int tal;
       std::cout << "Ange ett tal: ";
-      scanf("%d", &tal);
+      std::cin >> tal;
       skriv_multiplikationstabell(tal);
       break;
     }
@@ -82,7 +84,7 @@ int main(void) {
     case 4: {
       int tal;
       std::cout << "Ange ett heltal: ";
-      scanf("%d", &tal);
+      std::cin >> tal;
 
       if (ar_primtal(tal)) {
         std::cout << "%d ar ett primtal.\n", tal;
@@ -95,7 +97,7 @@ int main(void) {
     case 5: {
       int fran, till;
       std::cout << "Ange start och slut (t.ex. 1 20): ";
-      scanf("%d %d", &fran, &till);
+      std::cin >> fran >> till;
       skriv_fizzbuzz(fran, till);
       break;
     }
@@ -104,7 +106,7 @@ int main(void) {
       double a, b;
       char operatortecken;
       std::cout << "Ange uttryck, t.ex. \"4 + 2\": ";
-      scanf("%lf %c %lf", &a, &operatortecken, &b);
+      std::cin >> a >> operatortecken >> b;
       std::cout << "Resultat: %.2f\n", berakna(a, b, operatortecken);
 
       // swap(&a, &b);
@@ -115,10 +117,10 @@ int main(void) {
       double matningar[20];
       int antal;
       std::cout << "Hur manga matningar vill du mata in (max 20)? ";
-      scanf("%d", &antal);
+      std::cin >> antal;
         for (int i = 0; i < antal; i++) {
           std::cout << "Matning %d (Celsius): ", i + 1;
-          scanf("%lf", &matningar[i]);
+          std::cin >> matningar[i];
         }
 
       konvertera_serie(matningar, antal);
@@ -138,10 +140,10 @@ int main(void) {
       double storsta_area;
       int index;
       std::cout << "Hur manga rektanglar vill du jamfora (max 20)? ";
-      scanf("%d", &antal);
+      std::cin >> antal;
       for (int i = 0; i < antal; i++) {
        std::cout << "Rektangel %d, bredd och hojd: ", i + 1;
-       scanf("%lf %lf", &bredder[i], &hojder[i]);
+       std::cin >> bredder[i] >> hojder[i];
        }
       
        storst_rektangel(bredder, hojder, antal, &storsta_area, &index);
@@ -156,11 +158,11 @@ int main(void) {
         int antal;
 
         std::cout << "Hur manga tabeller vill du skriva ut (max 20)? ";
-        scanf("%d", &antal);
+        std::cin >> antal;
 
         for (int i = 0; i < antal; i++) {
             std::cout << "Tal %d: ", i + 1;
-            scanf("%d", &tal[i]);
+            std::cin >> tal[i];
         }
 
         skriv_flera_tabeller(tal, antal);
@@ -172,11 +174,11 @@ int main(void) {
     int antal;
 
     std::cout << "Hur manga tal vill du kontrollera (max 20)? ";
-    scanf("%d", &antal);
+    std::cin >> antal;
     for (int i = 0; i < antal; i++) 
     {
     std::cout << "Tal %d: ", i + 1;
-    scanf("%d", &tal[i]);
+    std::cin >> tal[i];
     }
 
     std::cout << "Antal primtal: %d\n", raknar_primtal_i_array(tal, antal);
@@ -190,7 +192,7 @@ int main(void) {
       char sammanfattning[100];
 
       std::cout << "Ange start och slut (t.ex. 1 20): ";
-      scanf("%d %d", &fran, &till);
+      std::cin >> fran >> till;
 
       fizzbuzz_sammanfattning(fran, till, sammanfattning);
       std::cout << "%s\n", sammanfattning;
@@ -200,7 +202,7 @@ int main(void) {
       double a, b;
 
       std::cout << "Ange tva tal, t.ex. \"3 7\": ";
-      scanf("%lf %lf", &a, &b);
+      std::cin >> a >> b;
 
       std::cout << "Fore : a = %.2f, b = %.2f\n", a, b;
       swap(&a, &b);
@@ -216,7 +218,7 @@ int main(void) {
     case 13: {
       double varde;
       std::cout << "Ange matvarde att lagga till: ";
-      scanf("%lf", &varde);
+      std::cin >> varde;
       matlogg = lagg_till_matning(matlogg, &matlogg_antal, varde);
         std::cout << "Matloggen innehaller nu %d matning(ar).\n", matlogg_antal;
         break;
@@ -281,7 +283,7 @@ int main(void) {
         char namn[50];
 
         std::cout << "Vilket namn vill du soka efter? ";
-        scanf("%49s", namn);
+        std::cin >> namn;
 
         int index = hitta_sensor(sensorregister, sensorregister_antal, namn);
 
@@ -297,7 +299,7 @@ int main(void) {
       case 23: {
       char filnamn[100];
       std::cout << "Filnamn att spara till: ";
-      scanf("%99s", filnamn);
+      std::cin >> filnamn;
       spara_sensorregister(filnamn, sensorregister, sensorregister_antal);
       std::cout << "Sensorregistret sparat till\n" << filnamn;
       break;
@@ -305,7 +307,7 @@ int main(void) {
       case 24: {
         char filnamn[100];
         std::cout << "Filnamn att lasa fran: ";
-        scanf("%99s", filnamn);
+        std::cin >> filnamn;
         free(sensorregister);
         sensorregister = lasa_sensorregister(filnamn, &sensorregister_antal);
         std::cout << "Laste in" << sensorregister_antal <<  "post(er) fran \n" << filnamn;
