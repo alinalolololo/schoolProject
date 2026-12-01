@@ -1,20 +1,21 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -Wpedantic -std=c17
+ CXX = g++
+ CXXFLAGS = -Wall -Wextra -Wpedantic -std=c++20
 
-KALLOR = main.c temperature.c geometri.c multiplikation.c primtal.c \
-	fizzbuzz.c kalkylator.c matlogg_lagg_till.c matlogg_ta_bort.c \
-	matlogg_skriv.c matlogg_statistik.c matlogg_kopiera.c \
-	matlogg_frigor.c sensor_lagg_till.c sensor_skriv.c \
-	sensor_medelvarde.c sensor_hitta.c sensor_spara.c sensor_lasa.c
+ KALLOR = main.cpp temperatur.cpp geometri.cpp multiplikation.cpp \
+ primtal.cpp fizzbuzz.cpp kalkylator.cpp \
+ matlogg_lagg_till.cpp matlogg_ta_bort.cpp matlogg_skriv.cpp \
+ matlogg_statistik.cpp matlogg_kopiera.cpp matlogg_frigor.cpp \
+ sensor_lagg_till.cpp sensor_skriv.cpp sensor_medelvarde.cpp \
+ sensor_hitta.cpp sensor_spara.cpp sensor_lasa.cpp
 
-OBJEKT = $(KALLOR:.c=.o)
+ OBJEKT = $(KALLOR:.cpp=.o)
 
-verktygslada: $(OBJEKT)
-	$(CC) $(CFLAGS) $(OBJEKT) -o verktygslada
+ verktygslada: $(OBJEKT)
+ $(CXX) $(CXXFLAGS) $(OBJEKT) -o verktygslada
 
-%.o: %.c verktyg.h
-	$(CC) $(CFLAGS) -c $< -o $@
+ %.o: %.cpp verktyg.h
+ $(CXX) $(CXXFLAGS) -c $< -o $@
 
-.PHONY: clean
-clean:
-	rm -f $(OBJEKT) verktygslada verktygslada.exe
+ .PHONY: clean
+ clean:
+ rm -f $(OBJEKT) verktygslada verktygslada.exe
