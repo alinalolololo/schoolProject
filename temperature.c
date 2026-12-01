@@ -7,6 +7,8 @@ double celsius_till_fahrenheit(double celsius)
 
     fahrenheit = celsius * 9.0 / 5.0 + 32.0;
 
+    printf("Hello");
+
     return fahrenheit;
 }
 void konvertera_serie(double *matningar, int antal) {
