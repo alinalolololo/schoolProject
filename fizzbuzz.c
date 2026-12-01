@@ -16,7 +16,8 @@ void skriv_fizzbuzz(int fran, int till)
         else {
             printf("%d\n", i);
         }
-    }
+    } //hello, Alina here
+    printf("Heeello Im an conflict!Gonna ruin everything");
 }
 
 void fizzbuzz_sammanfattning(int fran, int till, char sammanfattning[])
