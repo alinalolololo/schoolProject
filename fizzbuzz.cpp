@@ -1,20 +1,21 @@
-#include <stdio.h>
+#include <iostream>
+#include <cstdio>
 #include "verktyg.h"
 
 void skriv_fizzbuzz(int fran, int till)
 {
     for (int i = fran; i <= till; i++) {
         if (i % 3 == 0 && i % 5 == 0) {
-            printf("FizzBuzz\n");
+            std::cout << "FizzBuzz\n";
         }
         else if (i % 3 == 0) {
-            printf("Fizz\n");
+            std::cout << "Fizz\n";
         }
         else if (i % 5 == 0) {
-            printf("Buzz\n");
+            std::cout << "Buzz\n";
         }
         else {
-            printf("%d\n", i);
+            std::cout << i << "\n";
         }
     } //hello, Alina here
     printf("Heeello Im an conflict!Gonna ruin everything");
@@ -42,9 +43,8 @@ void fizzbuzz_sammanfattning(int fran, int till, char sammanfattning[])
         }
     }
 
-    //Hey there. Nafisa here.
-    printf("Yepp");
 
-    sprintf(sammanfattning, "Fizz: %d, Buzz: %d, FizzBuzz: %d",
-            antal_fizz, antal_buzz, antal_fizzbuzz);
+    std::snprintf(sammanfattning, 100,
+                  "Fizz: %d, Buzz: %d, FizzBuzz: %d",
+                  antal_fizz, antal_buzz, antal_fizzbuzz);
 }

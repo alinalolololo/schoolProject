@@ -1,4 +1,4 @@
-#include<stdio.h>
+#include <iostream>
 #include "verktyg.h"
 #include<stdlib.h>
 
@@ -19,7 +19,7 @@ double *kopiera_matlogg(double *logg, int antal)
 
     if (kopia == NULL)
     {
-        printf("Kunde inte allokera minne!\n");
+        std::cout << "Kunde inte allokera minne!\n";
         return NULL;
     }
 

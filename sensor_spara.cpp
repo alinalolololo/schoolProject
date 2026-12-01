@@ -1,24 +1,24 @@
-#include <stdio.h>
+#include <iostream>
+#include <iomanip>
+#include <fstream>
 #include "verktyg.h"
 
 
 void spara_sensorregister(const char *filnamn,const Sensormatning sensorregister[],int antal)
 {
-    FILE *fil = fopen(filnamn, "w");
-    if (fil == NULL)
+    std::ofstream fil(filnamn);
+    if (!fil)
     {
-        printf("Kunde inte öppna filen %s för skrivning.\n", filnamn);
+        std::cout << "Kunde inte oppna filen " << filnamn
+                  << " for skrivning.\n";
         return;
     }
     for (int i = 0; i < antal; i++)
     {
-        fprintf(fil, "%s %.2f\n",
-                sensorregister[i].namn,
-                sensorregister[i].varde);
+        fil << sensorregister[i].namn << " "
+            << std::fixed << std::setprecision(2)
+            << sensorregister[i].varde << "\n";
     }
-
-    
-    fclose(fil);
 }
 
                         

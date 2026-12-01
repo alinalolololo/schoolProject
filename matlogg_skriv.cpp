@@ -1,16 +1,17 @@
-#include <stdio.h>
+#include <iostream>
+#include <iomanip>
 #include "verktyg.h"
 
 void skriv_matlogg(double *logg, int antal)
 {
     if (antal <= 0)
     {
-        printf("Matloggen ar tom.\n");
+        std::cout << "Matloggen ar tom.\n";
         return;
     }
 
     for (int i = 0; i < antal; i++)
     {
-        printf("%.2f\n", logg[i]);
+        std::cout << std::fixed << std::setprecision(2) << logg[i] << "\n";
     }
 }

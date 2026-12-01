@@ -1,5 +1,5 @@
 #include <stdlib.h>
-#include <stdio.h>
+#include <iostream>
 #include "verktyg.h"
 
 double *lagg_till_matning(double *logg, int *antal, double varde) {
@@ -13,7 +13,7 @@ double *lagg_till_matning(double *logg, int *antal, double varde) {
     }
 
     if(ny_logg == NULL){
-        printf("Kunde inte allokera nytt minne!!\n");
+        std::cout << "Kunde inte allokera nytt minne!!\n";
         return logg;
     }
 

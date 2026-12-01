@@ -1,24 +1,10 @@
 #include "verktyg.h"
-#include <stdio.h>
+#include <iostream>
 #include <stdlib.h>
 
 
-/* printf("Sum: %.2f\n", first + second);
- printf("Difference: %.2f\n", first - second);
- printf("Product: %.2f\n", first * second);
- printf("Quotient: %.2f\n", first / second); */
-
 double berakna(double a, double b, char operatortecken) {
   double result;
-
-  // printf("First number: ");
-  // scanf("%lf", &a);
-
-  // printf("Operator ( +, - , * , / ): ");
-  // scanf(" %c", &operatortecken);
-
-  // printf("Second number: ");
-  // scanf("%lf", &b);
 
   switch (operatortecken) {
   case '+':
@@ -37,12 +23,13 @@ double berakna(double a, double b, char operatortecken) {
     if (b != 0) {
       result = a / b;
     } else {
-      printf("Error: Division by zero is not allowed.\n");
+      std::cout << "Error: Division by zero is not allowed.\n";
     }
     break;
 
   default:
-    printf("Error: '%c' is not a valid math operator.\n", operatortecken);
+    std::cout << "Error: '" << operatortecken
+              << "' is not a valid math operator.\n";
   }
 
   return result;

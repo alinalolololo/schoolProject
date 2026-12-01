@@ -2,7 +2,6 @@
 #include <iostream>
 #include <iomanip>
 #include <cstdlib> 
-#include <stdio.h>
 
 static void skriv_meny(void)
 {
@@ -61,7 +60,9 @@ int main(void) {
       double celsius;
       std::cout << "Ange temperatur i Celsius: ";
       std::cin >> celsius;
-      std::cout << "%.2f C = %.2f F\n", celsius, celsius_till_fahrenheit(celsius);
+      std::cout << std::fixed << std::setprecision(2)
+                << celsius << " C = " << celsius_till_fahrenheit(celsius)
+                << " F\n";
       break;
     }
 
@@ -69,7 +70,8 @@ int main(void) {
       double bredd, hojd;
       std::cout << "Ange bredd och hojd: ";
       std::cin >> bredd >> hojd;
-      std::cout << "Arean ar %.2f\n", rektangelarea(bredd, hojd);
+      std::cout << "Arean ar " << std::fixed << std::setprecision(2)
+                << rektangelarea(bredd, hojd) << "\n";
       break;
     }
 
@@ -87,9 +89,9 @@ int main(void) {
       std::cin >> tal;
 
       if (ar_primtal(tal)) {
-        std::cout << "%d ar ett primtal.\n", tal;
+        std::cout << tal << " ar ett primtal.\n";
       } else {
-        std::cout << "%d ar inte ett primtal.\n", tal;
+        std::cout << tal << " ar inte ett primtal.\n";
       }
       break;
     }
@@ -107,11 +109,11 @@ int main(void) {
       char operatortecken;
       std::cout << "Ange uttryck, t.ex. \"4 + 2\": ";
       std::cin >> a >> operatortecken >> b;
-      std::cout << "Resultat: %.2f\n", berakna(a, b, operatortecken);
+      std::cout << "Resultat: " << std::fixed << std::setprecision(2)
+                << berakna(a, b, operatortecken) << "\n";
+      break;
 
       // swap(&a, &b);
-      // std::cout << "Changed values will be %lf %lf ", a, b);
-      // break;
     }
       case 7: {
       double matningar[20];
@@ -119,7 +121,7 @@ int main(void) {
       std::cout << "Hur manga matningar vill du mata in (max 20)? ";
       std::cin >> antal;
         for (int i = 0; i < antal; i++) {
-          std::cout << "Matning %d (Celsius): ", i + 1;
+          std::cout << "Matning " << i + 1 << " (Celsius): ";
           std::cin >> matningar[i];
         }
 
@@ -128,7 +130,8 @@ int main(void) {
 
       std::cout << "I Fahrenheit: ";
         for (int i = 0; i < antal; i++) {
-            std::cout << "%.2f ", matningar[i];
+            std::cout << std::fixed << std::setprecision(2)
+                      << matningar[i] << " ";
           }
       std::cout << "\n";
       break;
@@ -142,14 +145,15 @@ int main(void) {
       std::cout << "Hur manga rektanglar vill du jamfora (max 20)? ";
       std::cin >> antal;
       for (int i = 0; i < antal; i++) {
-       std::cout << "Rektangel %d, bredd och hojd: ", i + 1;
+       std::cout << "Rektangel " << i + 1 << ", bredd och hojd: ";
        std::cin >> bredder[i] >> hojder[i];
        }
       
        storst_rektangel(bredder, hojder, antal, &storsta_area, &index);
       
-       std::cout << "Storst area ar %.2f, rektangel nummer %d\n",
-       storsta_area, index + 1;
+       std::cout << "Storst area ar " << std::fixed << std::setprecision(2)
+                 << storsta_area << ", rektangel nummer " << index + 1
+                 << "\n";
        break;
        }
 
@@ -161,7 +165,7 @@ int main(void) {
         std::cin >> antal;
 
         for (int i = 0; i < antal; i++) {
-            std::cout << "Tal %d: ", i + 1;
+            std::cout << "Tal " << i + 1 << ": ";
             std::cin >> tal[i];
         }
 
@@ -177,11 +181,12 @@ int main(void) {
     std::cin >> antal;
     for (int i = 0; i < antal; i++) 
     {
-    std::cout << "Tal %d: ", i + 1;
+    std::cout << "Tal " << i + 1 << ": ";
     std::cin >> tal[i];
     }
 
-    std::cout << "Antal primtal: %d\n", raknar_primtal_i_array(tal, antal);
+    std::cout << "Antal primtal: " << raknar_primtal_i_array(tal, antal)
+              << "\n";
     break;
     }
 
@@ -195,7 +200,7 @@ int main(void) {
       std::cin >> fran >> till;
 
       fizzbuzz_sammanfattning(fran, till, sammanfattning);
-      std::cout << "%s\n", sammanfattning;
+      std::cout << sammanfattning << "\n";
       break;
     }
     case 12: {
@@ -204,14 +209,17 @@ int main(void) {
       std::cout << "Ange tva tal, t.ex. \"3 7\": ";
       std::cin >> a >> b;
 
-      std::cout << "Fore : a = %.2f, b = %.2f\n", a, b;
+      std::cout << "Fore : a = " << std::fixed << std::setprecision(2)
+                << a << ", b = " << b << "\n";
       swap(&a, &b);
-      std::cout << "Efter : a = %.2f, b = %.2f\n", a, b;
+      std::cout << "Efter : a = " << std::fixed << std::setprecision(2)
+                << a << ", b = " << b << "\n";
       break;
     }
      case 14: {
         matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
-          std::cout << "Matloggen innehaller nu %d matning(ar).\n", matlogg_antal;
+          std::cout << "Matloggen innehaller nu " << matlogg_antal
+                    << " matning(ar).\n";
           break;
         }
         
@@ -220,7 +228,8 @@ int main(void) {
       std::cout << "Ange matvarde att lagga till: ";
       std::cin >> varde;
       matlogg = lagg_till_matning(matlogg, &matlogg_antal, varde);
-        std::cout << "Matloggen innehaller nu %d matning(ar).\n", matlogg_antal;
+        std::cout << "Matloggen innehaller nu " << matlogg_antal
+                  << " matning(ar).\n";
         break;
     }
 
@@ -234,7 +243,8 @@ int main(void) {
     {
         double min, max, medel;
         berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
-        std::cout << "Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel;
+        std::cout << "Min: " << std::fixed << std::setprecision(2) << min
+                  << ", Max: " << max << ", Medel: " << medel << "\n";
         break;
     }
 
@@ -275,8 +285,10 @@ int main(void) {
       }
 
       case 21:
-        std::cout << "Medelvarde: %.2f\n",
-        medelvarde_sensorregister(sensorregister, sensorregister_antal);
+        std::cout << "Medelvarde: " << std::fixed << std::setprecision(2)
+                  << medelvarde_sensorregister(sensorregister,
+                                               sensorregister_antal)
+                  << "\n";
         break;
 
       case 22: {
@@ -290,7 +302,9 @@ int main(void) {
         if (index == -1) {
             std::cout << "Hittade ingen sensor med namnet" << namn << ".\n";
         } else {
-            std::cout << "Hittade" << namn <<  "pa plats" << index << ", varde\n" << sensorregister[index].varde;
+            std::cout << "Hittade " << namn << " pa plats " << index
+                      << ", varde " << std::fixed << std::setprecision(2)
+                      << sensorregister[index].varde << "\n";
         }
         
         break;

@@ -1,7 +1,7 @@
 #include <string.h>
 #include "verktyg.h"
 #include <stdlib.h>
-#include <stdio.h>
+#include <iostream>
 
 Sensormatning *lagg_till_sensormatning(Sensormatning *reg, int *antal, 
     const char *namn, double varde) {
@@ -15,7 +15,7 @@ if (reg == NULL) {
 }
 
 if (ny_reg == NULL) {
-    printf("Kunde inte allokera minne for sensorregistret.\n");
+    std::cout << "Kunde inte allokera minne for sensorregistret.\n";
     return reg;
 }
 
