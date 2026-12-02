@@ -15,10 +15,10 @@
 | Oskar    |                           | ⬜    |
 | Alina    |         | ⬜    |
 
-Uppgift 7:__
-Anton: sensorobjekt_uppdatera.cpp + sensorobjekt_nollstall.cpp;__
-Alina: sensorobjekt_grans.cpp + sensorobjekt_skriv.cpp__
-Nafisa: sensorobjekt_bytnamn.cpp__
+Uppgift 7: <br />
+Anton: sensorobjekt_uppdatera.cpp + sensorobjekt_nollstall.cpp; <br />
+Alina: sensorobjekt_grans.cpp + sensorobjekt_skriv.cpp <br />
+Nafisa: sensorobjekt_bytnamn.cpp <br />
 Oskar: sensorobjekt_jamfor.cpp
 
 ## Uppdrag
