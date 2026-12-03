@@ -23,35 +23,35 @@ Oskar: sensorobjekt_jamfor.cpp
 
 Uppgift 8: <br />
 Anton: sensorobjekt_hamtanamn.cpp hamtaNamn (getter) +
-sensorobjekt_hamtavarde.cpp hamtaSenasteVarde (getter)
+sensorobjekt_hamtavarde.cpp hamtaSenasteVarde (getter)<br />
 Alina: sensorobjekt_bytnamn.cpp (uppdateras) bytNamn (setter, validerande) +
-sensorobjekt_giltig.cpp arGiltig
-Nafisa: sensorobjekt_sattantal.cpp sattAntalMatningar (setter, validerande)
-Oskar: sensorobjekt_hamtaantal.cpp hamtaAntalMatningar (getter)
+sensorobjekt_giltig.cpp arGiltig<br />
+Nafisa: sensorobjekt_sattantal.cpp sattAntalMatningar (setter, validerande)<br />
+Oskar: sensorobjekt_hamtaantal.cpp hamtaAntalMatningar (getter)<br />
 
 Uppgift 9: <br />
-Anton:
-Alina:
-Nafisa:
-Oskar:
+Anton:<br />
+Alina:<br />
+Nafisa:<br />
+Oskar:<br />
 
 Uppgift 10: <br />
-Anton:
-Alina:
-Nafisa:
-Oskar:
+Anton:<br />
+Alina:<br />
+Nafisa:<br />
+Oskar:<br />
 
 Uppgift 11: <br />
-Anton:
-Alina:
-Nafisa:
-Oskar:
+Anton:<br />
+Alina:<br />
+Nafisa:<br />
+Oskar:<br />
 
 Uppgift 12: <br />
-Anton:
-Alina:
-Nafisa:
-Oskar:
+Anton:<br />
+Alina:<br />
+Nafisa:<br />
+Oskar:<br />
 
 
 ## Uppdrag
