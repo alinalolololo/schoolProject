@@ -15,7 +15,7 @@
 | Oskar    |                           | ⬜    |
 | Alina    |         | ⬜    |
 
-~~### Uppgift 7: <br />~~
+~~Uppgift 7: <br />~~
 ~~**Anton:** sensorobjekt_uppdatera.cpp + sensorobjekt_nollstall.cpp; <br />~~
 ~~**Alina:** sensorobjekt_grans.cpp + sensorobjekt_skriv.cpp <br />~~
 ~~**Nafisa:** sensorobjekt_bytnamn.cpp <br />~~
