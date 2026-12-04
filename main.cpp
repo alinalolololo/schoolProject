@@ -67,6 +67,8 @@ static void skriv_meny(void)
     std::cout << "39. Kontrollera om fuktsensorn ar kritiskt fuktig\n";
 
     std::cout << "40. Lagg till en ny sensor\n";
+    std::cout << "41. Lagg till en anteckning\n";
+    std::cout << "42. Visa anteckningar\n";
 
     std::cout << "0. Avsluta\n";
     std::cout << "Val: ";
@@ -78,11 +80,17 @@ int main(void)
     std::vector<double> matlogg;
     Sensormatning *sensorregister = NULL;
     int sensorregister_antal = 0;
+    std::vector<std::string> anteckningar;
 
     std::vector<Sensor *> sensorer;
-    sensorer.push_back(new TemperatureSensor("Temp - ute", 18.5, "Celsius"));
+    TemperatureSensor *temperatursensor =
+        new TemperatureSensor("Temp - ute", 18.5, "Celsius");
+    sensorer.push_back(temperatursensor);
     sensorer.push_back(new TemperatureSensor("Temp - inne", 21.0, "Celsius"));
-    sensorer.push_back(new HumiditySensor("Luftfuktighet", 45.0, 70.0));
+    HumiditySensor *fuktsensor = new HumiditySensor("Luftfuktighet", 45.0, 70.0);
+    sensorer.push_back(fuktsensor);
+    MotionSensor *rorelsesensor = new MotionSensor("Rorelse-hall");
+    sensorer.push_back(rorelsesensor);
 
     std::cout << std::fixed << std::setprecision(2);
     setvbuf(stdout, NULL, _IONBF, 0);
@@ -408,8 +416,8 @@ int main(void)
             std::cin >> index;
             std::cout << "Nytt varde: ";
             std::cin >> nyttVarde;
-            sensorer[index].uppdateraVarde(nyttVarde);
-            sensorer[index].skrivUt();
+            sensorer[index]->uppdateraVarde(nyttVarde);
+            sensorer[index]->skrivUt();
             break;
         }
 
@@ -418,8 +426,8 @@ int main(void)
             int index;
             std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
-            sensorer[index].nollstallRakning();
-            sensorer[index].skrivUt();
+            sensorer[index]->nollstallRakning();
+            sensorer[index]->skrivUt();
             break;
         }
 
@@ -433,7 +441,7 @@ int main(void)
             std::cout << "Undre och ovre grans: ";
             std::cin >> min >> max;
 
-            if (sensorer[index].arInomGrans(min, max))
+            if (sensorer[index]->arInomGrans(min, max))
             {
                 std::cout << "Ja, senaste vardet ligger inom gransen.\n";
             }
@@ -451,7 +459,7 @@ int main(void)
             std::cin >> index;
             std::cout << "Nytt namn (utan mellanslag): ";
             std::cin >> std::setw(50) >> nyttNamn;
-            sensorer[index].bytNamn(nyttNamn);
+            sensorer[index]->bytNamn(nyttNamn);
             // if (sensorer[index].bytNamn(nyttNamn)) {
             // sensorer[index].skrivUt();
             //  } else {
@@ -483,7 +491,7 @@ int main(void)
         {
             int index;
 
-            std::cout << "Vilken sensor (0-2)? ";
+            std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
             std::cout << "Typ: " << sensorer[index]->hamtaTyp() << "\n";
             std::cout << "Namn: " << sensorer[index]->hamtaNamn() << "\n";
@@ -499,7 +507,7 @@ int main(void)
             std::cin >> index;
             std::cout << "Nytt antal matningar: ";
             std::cin >> nyttAntal;
-            if (sensorer[index].sattAntalMatningar(nyttAntal))
+            if (sensorer[index]->sattAntalMatningar(nyttAntal))
             {
                 std::cout << "Antal matningar uppdaterat.\n";
             }
@@ -507,7 +515,7 @@ int main(void)
             {
                 std::cout << "Ogiltigt antal -- ett negativt antal accepteras inte.\n";
             }
-            sensorer[index].skrivUt();
+            sensorer[index]->skrivUt();
             break;
         }
 
@@ -516,7 +524,7 @@ int main(void)
             int index;
             std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
-            if (sensorer[index].arGiltig())
+            if (sensorer[index]->arGiltig())
             {
                 std::cout << "Sensorn ar giltig.\n";
             }
@@ -529,20 +537,20 @@ int main(void)
 
         case 34:
         {
-            std::cout << "Enhet: " << temperatursensor.hamtaEnhet() << "\n";
+            std::cout << "Enhet: " << temperatursensor->hamtaEnhet() << "\n";
             break;
         }
 
         case 35:
         {
-            std::cout << temperatursensor.hamtaNamn()
-                      << " i Fahrenheit: " << temperatursensor.hamtaSomFahrenheit() << "\n";
+            std::cout << temperatursensor->hamtaNamn()
+                      << " i Fahrenheit: " << temperatursensor->hamtaSomFahrenheit() << "\n";
             break;
         }
 
         case 36:
         {
-            if (rorelsesensor.harRorelseDetekterats())
+            if (rorelsesensor->harRorelseDetekterats())
             {
                 std::cout << "Rorelse har detekterats.\n";
             }
@@ -555,20 +563,20 @@ int main(void)
 
         case 37:
         {
-            rorelsesensor.utlosLarm();
+            rorelsesensor->utlosLarm();
             std::cout << "Larmet utlost.\n";
             break;
         }
 
         case 38:
         {
-            std::cout << "Kritisk grans: " << fuktsensor.hamtaKritiskGrans() << "\n";
+            std::cout << "Kritisk grans: " << fuktsensor->hamtaKritiskGrans() << "\n";
             break;
         }
 
         case 39:
         {
-            if (fuktsensor.arKritisktFuktigt())
+            if (fuktsensor->arKritisktFuktigt())
             {
                 std::cout << "Varning: kritiskt fuktigt!\n";
             }
@@ -708,8 +716,8 @@ int main(void)
             std::cout << "Ogiltigt val, forsok igen.\n";
         }
         }
-        while (val != 0)
-            ;
-        return 0;
     }
+    while (val != 0);
+
+    return 0;
 }
