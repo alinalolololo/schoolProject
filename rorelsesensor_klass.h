@@ -1,17 +1,21 @@
 #ifndef RORELSESENSOR_KLASS_H
- #define RORELSESENSOR_KLASS_H
+#define RORELSESENSOR_KLASS_H
 
- #include "sensorobjekt_klass.h"
+#include "sensorobjekt_klass.h"
 
- class MotionSensor : public Sensor {
- private:
- bool rorelseDetekterad;
+class MotionSensor : public Sensor
+{
+  private:
+    bool rorelseDetekterad;
 
- public:
- MotionSensor(const char *sensornamn);
+  public:
+    MotionSensor(const char *sensornamn);
 
- bool harRorelseDetekterats() const;
- void utlosLarm();
- };
+    bool harRorelseDetekterats() const;
+    void utlosLarm();
 
- #endif
+    const char *hamtaTyp() const override;
+    void skrivUt() const override;
+};
+
+#endif

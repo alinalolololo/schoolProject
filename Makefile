@@ -12,10 +12,13 @@ KALLOR = main.cpp temperatur.cpp geometri.cpp multiplikation.cpp \
 			sensorobjekt_bytnamn.cpp sensorobjekt_skriv.cpp sensorobjekt_jamfor.cpp\
 			sensorobjekt_hamtanamn.cpp sensorobjekt_hamtavarde.cpp \
 			sensorobjekt_hamtaantal.cpp sensorobjekt_sattantal.cpp \
-			sensorobjekt_giltig.cpp
+			sensorobjekt_giltig.cpp \
 			temperatursensor_konstruktor.cpp temperatursensor_fahrenheit.cpp \
 			rorelsesensor_konstruktor.cpp rorelsesensor_larm.cpp \
-			fuktsensor_konstruktor.cpp fuktsensor_kritisk.cpp
+			fuktsensor_konstruktor.cpp fuktsensor_kritisk.cpp \
+			temperatursensor_typ.cpp temperatursensor_skrivut.cpp \
+			rorelsesensor_typ.cpp rorelsesensor_skrivut.cpp \
+			fuktsensor_typ.cpp fuktsensor_skrivut.cpp
 
 OBJEKT = $(KALLOR:.cpp=.o)
 
