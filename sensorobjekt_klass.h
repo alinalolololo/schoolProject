@@ -15,7 +15,7 @@
  void uppdateraVarde(double nyttVarde);
  void nollstallRakning();
  bool arInomGrans(double min, double max) const;
- bool bytNamn(const char *nyttNamn);
+ void bytNamn(const char *nyttNamn);
  void skrivUt() const;
  bool harHogreVarde(const Sensor &annan) const;
 
