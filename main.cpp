@@ -1,3 +1,6 @@
+#include <vector>
+#include <string>
+#include <algorithm>
 #include "verktyg.h"
 #include <iostream>
 #include <iomanip>
@@ -70,16 +73,12 @@ static void skriv_meny(void)
 int main(void)
 {
     int val;
-    double *matlogg = NULL;
-    int matlogg_antal = 0;
+    std::vector<double> matlogg;
     Sensormatning *sensorregister = NULL;
     int sensorregister_antal = 0;
 
-    Sensor *sensorer[3];
-    sensorer[0] = new TemperatureSensor("Temp-ute", 18.5, "Celsius");
-    sensorer[1] = new TemperatureSensor("Temp-inne", 21.0, "Celsius");
-    sensorer[2] = new HumiditySensor("Luftfuktighet", 45.0, 70.0);
-
+    Sensor sensorer[3] = {Sensor("Temp-ute", 18.5), Sensor("Temp-inne", 21.0),
+                          Sensor("Luftfuktighet", 45.0)};
     TemperatureSensor temperatursensor("Temp-utomhus", 15.0, "Celsius");
     MotionSensor rorelsesensor("Rorelse-hall");
     HumiditySensor fuktsensor("Fukt-kallare", 55.0, 70.0);
@@ -257,58 +256,71 @@ int main(void)
             std::cout << "Efter: a = " << a << ", b = " << b << "\n";
             break;
         }
-
-        case 14:
-        {
-            matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
-            std::cout << "Matloggen innehaller nu " << matlogg_antal << " matning(ar).\n";
-            break;
-        }
-
         case 13:
         {
             double varde;
-            std::cout << "Ange matvarde att lagga till: ";
+            printf("Ange matvarde att lagga till : ");
             std::cin >> varde;
-            matlogg = lagg_till_matning(matlogg, &matlogg_antal, varde);
-            std::cout << "Matloggen innehaller nu " << matlogg_antal << " matning(ar).\n";
+            matlogg.push_back(varde);
+            printf("Matloggen innehaller nu % d matning(ar).\n", (int)matlogg.size());
             break;
         }
-
+        case 14:
+            if (!matlogg.empty())
+            {
+                matlogg.pop_back();
+            }
+            printf("Matloggen innehaller nu % d matning(ar).\n", (int)matlogg.size());
+            break;
         case 15:
         {
-            skriv_matlogg(matlogg, matlogg_antal);
+            if (matlogg.empty())
+            {
+                printf("Matloggen ar tom.\n");
+            }
+            else
+            {
+                for (double varde : matlogg)
+                {
+                    printf("% .2f\n", varde);
+                }
+            }
             break;
-        }
-
         case 16:
         {
-            double min, max, medel;
-            berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
-            std::cout << "Min: " << std::fixed << std::setprecision(2) << min << ", Max: " << max
-                      << ", Medel: " << medel << "\n";
+            if (matlogg.empty())
+            {
+                printf("Matloggen ar tom.\n");
+            }
+            else
+            {
+                auto minIt = std::min_element(matlogg.begin(), matlogg.end());
+                auto maxIt = std::max_element(matlogg.begin(), matlogg.end());
+                double summa = 0;
+                for (double varde : matlogg)
+                {
+                    summa += varde;
+                }
+                printf("Min : % .2f, Max : % .2f, Medel : % .2f\n", *minIt, *maxIt,
+                       summa / matlogg.size());
+            }
             break;
         }
-
         case 17:
         {
-            int kopia_antal = matlogg_antal;
-            double *kopia = kopiera_matlogg(matlogg, matlogg_antal);
-            std::cout << "Kopierade" << kopia_antal << "matning(ar) till en ny logg:\n";
-            skriv_matlogg(kopia, kopia_antal);
-            frigor_matlogg(kopia);
-            std::cout << "(Kopian ar nu frigjord igen -- den var bara for testet.)\n";
+            std::vector<double> kopia = matlogg;
+            printf("Kopierade % d matning(ar) till en ny logg :\n", (int)kopia.size());
+            for (double varde : kopia)
+            {
+                printf("% .2f\n", varde);
+            }
+            printf("(Kopian stadas bort automatiskt nar case -blocket avslutas.)\n");
             break;
         }
-
         case 18:
-        {
-            frigor_matlogg(matlogg);
-            matlogg = NULL;
-            matlogg_antal = 0;
-            std::cout << "Matloggen ar frigjord.\n";
+            matlogg.clear();
+            printf("Matloggen ar rensad.\n");
             break;
-        }
 
         case 19:
         {
@@ -381,10 +393,11 @@ int main(void)
             for (int i = 0; i < 3; i++)
             {
                 std::cout << i << ": ";
-                sensorer[i]->skrivUt();
+                sensorer[i].skrivUt();
             }
             break;
         }
+
         case 26:
         {
             int index;
@@ -393,17 +406,18 @@ int main(void)
             std::cin >> index;
             std::cout << "Nytt varde: ";
             std::cin >> nyttVarde;
-            sensorer[index]->uppdateraVarde(nyttVarde);
-            sensorer[index]->skrivUt();
+            sensorer[index].uppdateraVarde(nyttVarde);
+            sensorer[index].skrivUt();
             break;
         }
+
         case 27:
         {
             int index;
             std::cout << "Vilken sensor (0-2)? ";
             std::cin >> index;
-            sensorer[index]->nollstallRakning();
-            sensorer[index]->skrivUt();
+            sensorer[index].nollstallRakning();
+            sensorer[index].skrivUt();
             break;
         }
 
@@ -417,7 +431,7 @@ int main(void)
             std::cout << "Undre och ovre grans: ";
             std::cin >> min >> max;
 
-            if (sensorer[index]->arInomGrans(min, max))
+            if (sensorer[index].arInomGrans(min, max))
             {
                 std::cout << "Ja, senaste vardet ligger inom gransen.\n";
             }
@@ -427,7 +441,6 @@ int main(void)
             }
             break;
         }
-
         case 29:
         {
             int index;
@@ -436,29 +449,27 @@ int main(void)
             std::cin >> index;
             std::cout << "Nytt namn (utan mellanslag): ";
             std::cin >> std::setw(50) >> nyttNamn;
-            if (sensorer[index]->bytNamn(nyttNamn))
-            {
-                sensorer[index]->skrivUt();
-            }
-            else
-            {
-                std::cout << "Ogiltigt namn -- namnet fick inte bytas.\n";
-            }
-            break;
+            sensorer[index].bytNamn(nyttNamn);
+            // if (sensorer[index].bytNamn(nyttNamn)) {
+            // sensorer[index].skrivUt();
+            //  } else {
+            //  std::cout << "Ogiltigt namn -- namnet fick inte bytas.\n";
+            //  }
+            //  break;
         }
         case 30:
         {
             int index1, index2;
             std::cout << "Jamfor sensor (0-2) och sensor (0-2): ";
             std::cin >> index1 >> index2;
-            if (sensorer[index1]->harHogreVarde(*sensorer[index2]))
+            if (sensorer[index1].harHogreVarde(sensorer[index2]))
             {
-                std::cout << "Sensor " << index1 << " har ett hogre varde an sensor " << index2
+                std::cout << "Sensor " << index1 << " har ett hogre varde an sensor" << index2
                           << ".\n";
             }
             else
             {
-                std::cout << "Sensor " << index1 << " har inte ett hogre varde av sensor " << index2
+                std::cout << "Sensor " << index1 << " har inte ett hogre varde an sensor" << index2
                           << ".\n";
             }
             break;
@@ -468,23 +479,19 @@ int main(void)
             int index;
             std::cout << "Vilken sensor (0-2)? ";
             std::cin >> index;
-            std::cout << "Typ: " << sensorer[index]->hamtaTyp() << "\n";
-            std::cout << "Namn: " << sensorer[index]->hamtaNamn() << "\n";
-            std::cout << "Senaste varde: " << sensorer[index]->hamtaSenasteVarde() << "\n";
-            std::cout << "Antal matningar: " << sensorer[index]->hamtaAntalMatningar() << "\n";
+            std::cout << "Namn: " << sensorer[index].hamtaNamn() << "\n";
+            std::cout << "Senaste varde: " << sensorer[index].hamtaSenasteVarde() << "\n";
+            std::cout << "Antal matningar: " << sensorer[index].hamtaAntalMatningar() << "\n";
             break;
         }
-
         case 32:
         {
             int index, nyttAntal;
-
             std::cout << "Vilken sensor (0-2)? ";
             std::cin >> index;
             std::cout << "Nytt antal matningar: ";
             std::cin >> nyttAntal;
-
-            if (sensorer[index]->sattAntalMatningar(nyttAntal))
+            if (sensorer[index].sattAntalMatningar(nyttAntal))
             {
                 std::cout << "Antal matningar uppdaterat.\n";
             }
@@ -492,18 +499,15 @@ int main(void)
             {
                 std::cout << "Ogiltigt antal -- ett negativt antal accepteras inte.\n";
             }
-
-            sensorer[index]->skrivUt();
+            sensorer[index].skrivUt();
             break;
         }
         case 33:
         {
             int index;
-
             std::cout << "Vilken sensor (0-2)? ";
             std::cin >> index;
-
-            if (sensorer[index]->arGiltig())
+            if (sensorer[index].arGiltig())
             {
                 std::cout << "Sensorn ar giltig.\n";
             }
@@ -511,7 +515,6 @@ int main(void)
             {
                 std::cout << "Sensorn ar INTE giltig.\n";
             }
-
             break;
         }
 
@@ -575,10 +578,6 @@ int main(void)
             sensorregister = NULL;
             sensorregister_antal = 0;
 
-            delete sensorer[0];
-            delete sensorer[1];
-            delete sensorer[2];
-
             std::cout << "Avslutar.\n";
             break;
         }
@@ -588,6 +587,8 @@ int main(void)
             std::cout << "Ogiltigt val, forsok igen.\n";
         }
         }
-    } while (val != 0);
-    return 0;
-}
+        }
+        while (val != 0)
+            ;
+        return 0;
+    }

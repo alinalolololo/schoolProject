@@ -20,6 +20,9 @@ KALLOR = main.cpp temperatur.cpp geometri.cpp multiplikation.cpp \
 			rorelsesensor_typ.cpp rorelsesensor_skrivut.cpp \
 			fuktsensor_typ.cpp fuktsensor_skrivut.cpp
 
+			git rm matlogg_lagg_till.cpp matlogg_ta_bort.cpp matlogg_skriv.cpp
+2 git rm matlogg_statistik.cpp matlogg_kopiera.cpp matlogg_frigor.cpp
+
 OBJEKT = $(KALLOR:.cpp=.o)
 
 verktygslada: $(OBJEKT)
