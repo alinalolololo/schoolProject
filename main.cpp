@@ -66,6 +66,8 @@ static void skriv_meny(void)
     std::cout << "38. Visa fuktsensorns kritiska grans\n";
     std::cout << "39. Kontrollera om fuktsensorn ar kritiskt fuktig\n";
 
+    std::cout << "40. Lagg till en ny sensor\n";
+
     std::cout << "0. Avsluta\n";
     std::cout << "Val: ";
 }
@@ -77,11 +79,10 @@ int main(void)
     Sensormatning *sensorregister = NULL;
     int sensorregister_antal = 0;
 
-    Sensor sensorer[3] = {Sensor("Temp-ute", 18.5), Sensor("Temp-inne", 21.0),
-                          Sensor("Luftfuktighet", 45.0)};
-    TemperatureSensor temperatursensor("Temp-utomhus", 15.0, "Celsius");
-    MotionSensor rorelsesensor("Rorelse-hall");
-    HumiditySensor fuktsensor("Fukt-kallare", 55.0, 70.0);
+    std::vector<Sensor *> sensorer;
+    sensorer.push_back(new TemperatureSensor("Temp - ute", 18.5, "Celsius"));
+    sensorer.push_back(new TemperatureSensor("Temp - inne", 21.0, "Celsius"));
+    sensorer.push_back(new HumiditySensor("Luftfuktighet", 45.0, 70.0));
 
     std::cout << std::fixed << std::setprecision(2);
     setvbuf(stdout, NULL, _IONBF, 0);
@@ -391,10 +392,10 @@ int main(void)
 
         case 25:
         {
-            for (int i = 0; i < 3; i++)
+            for (size_t i = 0; i < sensorer.size(); i++)
             {
                 std::cout << i << ": ";
-                sensorer[i].skrivUt();
+                sensorer[i]->skrivUt();
             }
             break;
         }
@@ -403,7 +404,7 @@ int main(void)
         {
             int index;
             double nyttVarde;
-            std::cout << "Vilken sensor (0-2)? ";
+            std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
             std::cout << "Nytt varde: ";
             std::cin >> nyttVarde;
@@ -415,7 +416,7 @@ int main(void)
         case 27:
         {
             int index;
-            std::cout << "Vilken sensor (0-2)? ";
+            std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
             sensorer[index].nollstallRakning();
             sensorer[index].skrivUt();
@@ -427,7 +428,7 @@ int main(void)
             int index;
             double min, max;
 
-            std::cout << "Vilken sensor (0-2)? ";
+            std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
             std::cout << "Undre och ovre grans: ";
             std::cin >> min >> max;
@@ -446,7 +447,7 @@ int main(void)
         {
             int index;
             char nyttNamn[50];
-            std::cout << "Vilken sensor (0-2)? ";
+            std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
             std::cout << "Nytt namn (utan mellanslag): ";
             std::cin >> std::setw(50) >> nyttNamn;
@@ -462,7 +463,8 @@ int main(void)
         {
             int index1, index2;
 
-            std::cout << "Jamfor sensor (0-2) och sensor (0-2): ";
+            std::cout << "Jamfor sensor " << (sensorer.size() - 1) << " och sensor "
+                      << (sensorer.size() - 1) << ": ";
             std::cin >> index1 >> index2;
 
             if (sensorer[index1]->harHogreVarde(*sensorer[index2]))
@@ -493,7 +495,7 @@ int main(void)
         case 32:
         {
             int index, nyttAntal;
-            std::cout << "Vilken sensor (0-2)? ";
+            std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
             std::cout << "Nytt antal matningar: ";
             std::cin >> nyttAntal;
@@ -512,7 +514,7 @@ int main(void)
         case 33:
         {
             int index;
-            std::cout << "Vilken sensor (0-2)? ";
+            std::cout << "Vilken sensor (0-" << (sensorer.size() - 1) << ")? ";
             std::cin >> index;
             if (sensorer[index].arGiltig())
             {
@@ -578,6 +580,44 @@ int main(void)
             break;
         }
 
+        case 40:
+        {
+            int typ;
+            std::string namn;
+            double startvarde;
+
+            std::cout << "Vilken typ (1=Temperatur, 2=Rorelse, 3=Fukt)? ";
+            std::cin >> typ;
+            std::cout << "Namn (utan mellanslag): ";
+            std::cin >> namn;
+
+            if (typ == 1)
+            {
+                std::cout << "Startvarde: ";
+                std::cin >> startvarde;
+                sensorer.push_back(new TemperatureSensor(namn.c_str(), startvarde, "Celsius"));
+            }
+            else if (typ == 2)
+            {
+                sensorer.push_back(new MotionSensor(namn.c_str()));
+            }
+            else if (typ == 3)
+            {
+                double kritisk;
+                std::cout << "Startvarde och kritisk grans: ";
+                std::cin >> startvarde >> kritisk;
+                sensorer.push_back(new HumiditySensor(namn.c_str(), startvarde, kritisk));
+            }
+            else
+            {
+                std::cout << "Okand typ.\n";
+                break;
+            }
+
+            std::cout << "Sensor tillagd. Antal sensorer nu: " << sensorer.size() << "\n";
+            break;
+        }
+
         case 41:
         {
             std::cin.ignore();
@@ -635,8 +675,14 @@ int main(void)
         case 0:
         {
             free(sensorregister);
+
             sensorregister = NULL;
             sensorregister_antal = 0;
+
+            for (Sensor *s : sensorer)
+            {
+                delete s;
+            }
 
             std::cout << "Avslutar.\n";
             break;
