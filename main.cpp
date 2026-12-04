@@ -393,12 +393,13 @@ int main(void) {
     std::cin >> index;
     std::cout << "Nytt namn (utan mellanslag): ";
     std::cin >> std::setw(50) >> nyttNamn;
-    if (sensorer[index].bytNamn(nyttNamn)) {
-    sensorer[index].skrivUt();
-     } else {
-     std::cout << "Ogiltigt namn -- namnet fick inte bytas.\n";
-     }
-     break;
+    sensorer[index].bytNamn(nyttNamn);
+    // if (sensorer[index].bytNamn(nyttNamn)) {
+    // sensorer[index].skrivUt();
+    //  } else {
+    //  std::cout << "Ogiltigt namn -- namnet fick inte bytas.\n";
+    //  }
+    //  break;
     }
     case 30: {
         int index1, index2;
