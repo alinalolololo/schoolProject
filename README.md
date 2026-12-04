@@ -46,10 +46,10 @@ Nafisa: rorelsesensor_typ.cpp hamtaTyp MotionSensor <br />
 Oskar: rorelsesensor_skrivut.cpp skrivUt (override) MotionSensor <br />
 
 Uppgift 11: <br />
-Anton:<br />
-Alina:<br />
-Nafisa:<br />
-Oskar:<br />
+Anton: Lägg till en anteckning & Visa alla anteckningar<br />
+Alina: Sök efter ett ord & Sortera anteckningarna<br />
+Nafisa: Ta bort en anteckning<br />
+Oskar: Rensa alla anteckningar<br />
 
 Uppgift 12: <br />
 Anton:<br />
