@@ -19,6 +19,7 @@ KALLOR = main.cpp temperatur.cpp geometri.cpp multiplikation.cpp \
 			temperatursensor_typ.cpp temperatursensor_skrivut.cpp \
 			rorelsesensor_typ.cpp rorelsesensor_skrivut.cpp \
 			fuktsensor_typ.cpp fuktsensor_skrivut.cpp
+			
 
 OBJEKT = $(KALLOR:.cpp=.o)
 
