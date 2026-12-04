@@ -2,7 +2,7 @@
  #define SENSOROBJEKT_KLASS_H
 
  class Sensor {
- private:
+ protected:
  char namn[50];
  double senasteVarde;
  int antalMatningar;
