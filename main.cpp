@@ -101,7 +101,6 @@ int main(void)
             std::cout << celsius << " C = " << celsius_till_fahrenheit(celsius) << " F\n";
             break;
         }
-
         case 2:
         {
             double bredd, hojd;
@@ -286,6 +285,7 @@ int main(void)
                 }
             }
             break;
+        }
         case 16:
         {
             if (matlogg.empty())
@@ -342,10 +342,11 @@ int main(void)
         }
 
         case 21:
+        {
             std::cout << "Medelvarde: " << std::fixed << std::setprecision(2)
                       << medelvarde_sensorregister(sensorregister, sensorregister_antal) << "\n";
             break;
-
+        }
         case 22:
         {
             char namn[50];
@@ -581,8 +582,8 @@ int main(void)
             std::cout << "Ogiltigt val, forsok igen.\n";
         }
         }
-        }
         while (val != 0)
             ;
         return 0;
     }
+}
