@@ -45,11 +45,11 @@ fuktsensor_skrivut.cpp skrivUt (override) HumiditySensor <br />
 **Nafisa:** rorelsesensor_typ.cpp hamtaTyp MotionSensor <br />
 **Oskar:** rorelsesensor_skrivut.cpp skrivUt (override) MotionSensor <br />
 
-### Uppgift 11: <br />
-**Anton:**<br />
-**Alina:**<br />
-**Nafisa:**<br />
-**Oskar:**<br />
+Uppgift 11: <br />
+Anton:<br />
+Alina:<br />
+Nafisa:<br />
+Oskar:<br />
 
 ### Uppgift 12: <br />
 **Anton:**<br />
