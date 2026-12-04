@@ -49,9 +49,9 @@ static void skriv_meny(void)
     std::cout << "30. Jamfor tva sensorer\n";
 
     //Uppdrag 8
-    printf("31. Hamta information om en sensor (getters)\n");
-    printf("32. Satt antal matningar direkt (testar validering)\n");
-    printf("33. Kontrollera om en sensor ar giltig\n");
+    std::cout<<"31. Hamta information om en sensor (getters)\n";
+    std::cout<<"32. Satt antal matningar direkt (testar validering)\n";
+    std::cout << "33. Kontrollera om en sensor ar giltig\n";
 
     std::cout << "0. Avsluta\n";
     std::cout << "Val: ";
