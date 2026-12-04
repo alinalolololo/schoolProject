@@ -460,9 +460,11 @@ int main(void)
         case 30:
         {
             int index1, index2;
+
             std::cout << "Jamfor sensor (0-2) och sensor (0-2): ";
             std::cin >> index1 >> index2;
-            if (sensorer[index1].harHogreVarde(sensorer[index2]))
+
+            if (sensorer[index1]->harHogreVarde(*sensorer[index2]))
             {
                 std::cout << "Sensor " << index1 << " har ett hogre varde an sensor" << index2
                           << ".\n";
@@ -477,11 +479,14 @@ int main(void)
         case 31:
         {
             int index;
+
             std::cout << "Vilken sensor (0-2)? ";
             std::cin >> index;
-            std::cout << "Namn: " << sensorer[index].hamtaNamn() << "\n";
-            std::cout << "Senaste varde: " << sensorer[index].hamtaSenasteVarde() << "\n";
-            std::cout << "Antal matningar: " << sensorer[index].hamtaAntalMatningar() << "\n";
+            std::cout << "Typ: " << sensorer[index]->hamtaTyp() << "\n";
+            std::cout << "Namn: " << sensorer[index]->hamtaNamn() << "\n";
+            std::cout << "Senaste varde: " << sensorer[index]->hamtaSenasteVarde() << "\n";
+            std::cout << "Antal matningar: " << sensorer[index]->hamtaAntalMatningar() << "\n";
+
             break;
         }
         case 32:
@@ -502,6 +507,7 @@ int main(void)
             sensorer[index].skrivUt();
             break;
         }
+
         case 33:
         {
             int index;
@@ -530,6 +536,7 @@ int main(void)
                       << " i Fahrenheit: " << temperatursensor.hamtaSomFahrenheit() << "\n";
             break;
         }
+
         case 36:
         {
             if (rorelsesensor.harRorelseDetekterats())
@@ -548,7 +555,10 @@ int main(void)
             rorelsesensor.utlosLarm();
             std::cout << "Larmet utlost.\n";
             break;
+        }
+
         case 38:
+        {
             std::cout << "Kritisk grans: " << fuktsensor.hamtaKritiskGrans() << "\n";
             break;
         }
@@ -563,6 +573,35 @@ int main(void)
             {
                 std::cout << "Fuktnivan ar under den kritiska gransen.\n";
             }
+
+            break;
+        }
+
+        case 41:
+        {
+            std::cin.ignore();
+            std::string anteckning;
+            std::cout << "Skriv din anteckning : ";
+            std::getline(std::cin, anteckning);
+            anteckningar.push_back(anteckning);
+            std::cout << "Anteckning tillagd.Antal : " << anteckningar.size() << "\n";
+            break;
+        }
+
+        case 42:
+        {
+            if (anteckningar.empty())
+            {
+                std::cout << "Inga anteckningar an.\n";
+            }
+            else
+            {
+                for (size_t i = 0; i < anteckningar.size(); i++)
+                {
+                    std::cout << i << ": " << anteckningar[i] << "\n";
+                }
+            }
+
             break;
         }
 
