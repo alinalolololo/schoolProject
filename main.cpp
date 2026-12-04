@@ -36,7 +36,7 @@ static void skriv_meny(void)
     std::cout << "15. Skriv ut matloggen\n";
     std::cout << "16. Statistik for matloggen (min/max/medel)\n";
     std::cout << "17. Kopiera matloggen\n";
-    std::cout << "18. Frigor matloggen\n";
+    std::cout << "18. Rensa matloggen\n";
 
     // Uppdrag 4
     std::cout << "19. Lagg till en sensormatning\n";
@@ -568,12 +568,6 @@ int main(void)
 
         case 0:
         {
-            if (matlogg != NULL)
-            {
-                frigor_matlogg(matlogg);
-                matlogg = NULL;
-                matlogg_antal = 0;
-            }
             free(sensorregister);
             sensorregister = NULL;
             sensorregister_antal = 0;
