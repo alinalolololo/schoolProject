@@ -30,10 +30,12 @@ Nafisa: sensorobjekt_sattantal.cpp sattAntalMatningar (setter, validerande)<br /
 Oskar: sensorobjekt_hamtaantal.cpp hamtaAntalMatningar (getter)<br />
 
 Uppgift 9: <br />
-Anton:<br />
-Alina:<br />
-Nafisa:<br />
-Oskar:<br />
+Anton: temperatursensor_konstruktor.cpp konstruktor + hamtaEnhet +
+temperatursensor_fahrenheit.cpp hamtaSomFahrenheit<br />
+Alina: fuktsensor_konstruktor.cpp konstruktor + hamtaKritiskGrans +
+fuktsensor_kritisk.cpp arKritisktFuktigt <br />
+Nafisa: rorelsesensor_konstruktor.cpp konstruktor + harRorelseDetekterats<br />
+Oskar: rorelsesensor_larm.cpp utlosLarm<br />
 
 Uppgift 10: <br />
 Anton:<br />

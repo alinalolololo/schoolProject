@@ -23,5 +23,5 @@ verktygslada: $(OBJEKT)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 .PHONY: clean
-	clean:
-		rm -f $(OBJEKT) verktygslada verktygslada.exe
+clean:
+	rm -f $(OBJEKT) verktygslada verktygslada.exe
